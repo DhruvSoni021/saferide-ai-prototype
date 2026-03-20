@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeRide(GigShield) — AI Insurance for Gig Workers</title>
+  <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+</head>
+<body>
+
+<!-- ===== LOADER ===== -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">GigShield</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <div class="loader-text">Initializing AI Engine...</div>
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">Gig<span>Shield</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#features" class="nav-link">Features</a></li>
+      <li><a href="#plans" class="nav-link">Plans</a></li>
+      <li><a href="#calculator" class="nav-link">Calculator</a></li>
+      <li><a href="#fraud" class="nav-link">Fraud AI</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="showPage('auth')">Log In</button>
+      <button class="btn-primary" onclick="showPage('auth')">Get Started</button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== MAIN SITE ===== -->
+<div id="mainSite">
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered · Real-Time · Adaptive
+      </div>
+      <h1 class="hero-title">
+        Insurance that<br/>
+        <span class="gradient-text">thinks like you</span><br/>
+        work.
+      </h1>
+      <p class="hero-sub">The first insurance platform built exclusively for gig workers. Our AI analyzes your work patterns, calculates real risk, and gives you coverage that actually fits your life.</p>
+      <div class="hero-cta">
+        <button class="btn-primary btn-lg" onclick="showPage('auth')">Get Started Free</button>
+        <button class="btn-outline btn-lg" onclick="scrollTo('#features')">See How It Works</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">2.4M+</span><span class="stat-label">Gig Workers Protected</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">98.7%</span><span class="stat-label">Claims Approved</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">0.3s</span><span class="stat-label">AI Risk Assessment</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="dashboard-preview">
+        <div class="dp-header">
+          <div class="dp-dots"><span></span><span></span><span></span></div>
+          <span class="dp-title">Live Dashboard</span>
+        </div>
+        <div class="dp-content">
+          <div class="dp-metric">
+            <span class="dp-label">Risk Score</span>
+            <div class="dp-ring">
+              <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" class="ring-bg"/><circle cx="40" cy="40" r="32" class="ring-fill" style="stroke-dasharray:72 129"/></svg>
+              <span class="dp-ring-val">34</span>
+            </div>
+          </div>
+          <div class="dp-bars">
+            <div class="dp-bar-row"><span>Mon</span><div class="dp-bar"><div class="dp-bar-fill" style="width:70%"></div></div><span>$142</span></div>
+            <div class="dp-bar-row"><span>Tue</span><div class="dp-bar"><div class="dp-bar-fill" style="width:90%"></div></div><span>$198</span></div>
+            <div class="dp-bar-row"><span>Wed</span><div class="dp-bar"><div class="dp-bar-fill" style="width:55%"></div></div><span>$118</span></div>
+            <div class="dp-bar-row"><span>Thu</span><div class="dp-bar"><div class="dp-bar-fill" style="width:80%"></div></div><span>$167</span></div>
+          </div>
+        </div>
+        <div class="dp-footer">
+          <span class="dp-safe">● Safe Zone</span>
+          <span class="dp-premium">Premium: $14.20/wk</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="problem">
+    <div class="container">
+      <div class="section-label">The Problem</div>
+      <h2 class="section-title">Gig workers are <span class="gradient-text">underprotected</span></h2>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon">⚡</div>
+          <h3>Unpredictable Income</h3>
+          <p>Traditional insurance uses fixed income — but your earnings fluctuate weekly. You pay too much when earnings are low, or too little when risk is high.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🚫</div>
+          <h3>No Workplace Benefits</h3>
+          <p>No employer means no employer-sponsored health, accident, or liability coverage. One bad week can wipe out months of savings.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📋</div>
+          <h3>Complex Claims</h3>
+          <p>Lengthy paperwork and weeks of waiting. Traditional insurers aren't built for the speed of gig work — you need instant, on-demand coverage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-label">Core Features</div>
+      <h2 class="section-title">Built with AI.<br/>Designed for <span class="gradient-text">your hustle.</span></h2>
+      <div class="features-grid">
+        <div class="feature-card feature-large">
+          <div class="feature-icon-wrap"><span class="feature-icon">🧠</span></div>
+          <h3>AI Plan Suggestions</h3>
+          <p>Our ML model analyzes your driving patterns, shift types, distance, hours, and earnings history to recommend the plan that best fits your actual risk profile — not a generic demographic bucket.</p>
+          <div class="feature-tag">Scikit-learn · Real-time</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><span class="feature-icon">🛡️</span></div>
+          <h3>Fraud Detection</h3>
+          <p>Rule-based AI flags anomalous claims instantly using behavioral pattern analysis.</p>
+          <div class="feature-tag">99.2% Accuracy</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><span class="feature-icon">⚡</span></div>
+          <h3>Instant Claims</h3>
+          <p>Submit a claim and get approval in under 60 seconds for qualifying incidents.</p>
+          <div class="feature-tag">Automated</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><span class="feature-icon">📊</span></div>
+          <h3>Dynamic Premiums</h3>
+          <p>Your premium adjusts weekly based on actual usage, risk, and earnings data.</p>
+          <div class="feature-tag">Pay-as-you-go</div>
+        </div>
+        <div class="feature-card feature-wide">
+          <div class="feature-icon-wrap"><span class="feature-icon">🌐</span></div>
+          <h3>Multi-Platform Coverage</h3>
+          <p>Works with Uber, Ola, Swiggy, Zomato, Urban Company, and 50+ gig platforms. One app, complete coverage, wherever you work.</p>
+          <div class="feature-tag">50+ Platforms</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section id="plans" class="plans">
+    <div class="container">
+      <div class="section-label">Insurance Plans</div>
+      <h2 class="section-title">Coverage built for <span class="gradient-text">every gig</span></h2>
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div class="plan-header">
+            <span class="plan-name">Basic</span>
+            <div class="plan-price"><span class="price-amt">₹299</span><span class="price-per">/week</span></div>
+          </div>
+          <ul class="plan-features">
+            <li>✓ Accident Coverage up to ₹2L</li>
+            <li>✓ Basic Health Insurance</li>
+            <li>✓ 24/7 Claim Support</li>
+            <li>✓ AI Risk Assessment</li>
+            <li class="dim">✗ Income Protection</li>
+            <li class="dim">✗ Third-party Liability</li>
+            <li class="dim">✗ Night Shift Bonus</li>
+          </ul>
+          <button class="btn-outline plan-btn" onclick="selectPlan('Basic')">Choose Basic</button>
+        </div>
+        <div class="plan-card plan-featured">
+          <div class="plan-badge">Most Popular</div>
+          <div class="plan-header">
+            <span class="plan-name">Standard</span>
+            <div class="plan-price"><span class="price-amt">₹599</span><span class="price-per">/week</span></div>
+          </div>
+          <ul class="plan-features">
+            <li>✓ Accident Coverage up to ₹5L</li>
+            <li>✓ Full Health Insurance</li>
+            <li>✓ 24/7 Priority Support</li>
+            <li>✓ AI Risk Assessment</li>
+            <li>✓ Income Protection (7 days)</li>
+            <li>✓ Third-party Liability</li>
+            <li class="dim">✗ Night Shift Bonus</li>
+          </ul>
+          <button class="btn-primary plan-btn" onclick="selectPlan('Standard')">Choose Standard</button>
+        </div>
+        <div class="plan-card">
+          <div class="plan-header">
+            <span class="plan-name">Premium</span>
+            <div class="plan-price"><span class="price-amt">₹999</span><span class="price-per">/week</span></div>
+          </div>
+          <ul class="plan-features">
+            <li>✓ Accident Coverage up to ₹10L</li>
+            <li>✓ Full Health + Dental</li>
+            <li>✓ Dedicated Claims Manager</li>
+            <li>✓ Advanced AI Analytics</li>
+            <li>✓ Income Protection (30 days)</li>
+            <li>✓ Full Liability Coverage</li>
+            <li>✓ Night Shift 1.5x Bonus</li>
+          </ul>
+          <button class="btn-outline plan-btn" onclick="selectPlan('Premium')">Choose Premium</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calculator" class="calculator">
+    <div class="container">
+      <div class="section-label">Premium Calculator</div>
+      <h2 class="section-title">Calculate your <span class="gradient-text">exact premium</span></h2>
+      <div class="calc-wrapper">
+        <div class="calc-form">
+          <div class="calc-field">
+            <label>Distance Covered (km/week)</label>
+            <input type="range" id="calcDistance" min="50" max="2000" value="500" oninput="updateCalc()" />
+            <span class="range-val" id="distVal">500 km</span>
+          </div>
+          <div class="calc-field">
+            <label>Working Hours (per week)</label>
+            <input type="range" id="calcHours" min="5" max="80" value="40" oninput="updateCalc()" />
+            <span class="range-val" id="hoursVal">40 hrs</span>
+          </div>
+          <div class="calc-field">
+            <label>Shift Type</label>
+            <div class="shift-selector">
+              <button class="shift-btn active" id="shiftDay" onclick="setShift('day')">☀️ Day</button>
+              <button class="shift-btn" id="shiftNight" onclick="setShift('night')">🌙 Night</button>
+              <button class="shift-btn" id="shiftMixed" onclick="setShift('mixed')">🔀 Mixed</button>
+            </div>
+          </div>
+          <div class="calc-field">
+            <label>Weekly Earnings (₹)</label>
+            <input type="range" id="calcEarnings" min="1000" max="30000" value="8000" step="500" oninput="updateCalc()" />
+            <span class="range-val" id="earnVal">₹8,000</span>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="result-card">
+            <div class="result-risk">
+              <span class="result-label">AI Risk Score</span>
+              <div class="risk-gauge">
+                <div class="gauge-fill" id="gaugeFill"></div>
+                <span class="gauge-val" id="riskScore">34</span>
+              </div>
+              <span class="risk-status" id="riskStatus">Low Risk</span>
+            </div>
+            <div class="result-divider"></div>
+            <div class="result-premium">
+              <span class="result-label">Recommended Premium</span>
+              <div class="premium-display">
+                <span class="premium-currency">₹</span>
+                <span class="premium-amount" id="premiumAmt">312</span>
+                <span class="premium-period">/week</span>
+              </div>
+              <div class="premium-breakdown" id="premiumBreakdown">
+                <span>Base: ₹150</span>
+                <span>Risk Factor: ₹82</span>
+                <span>AI Score: ₹80</span>
+              </div>
+            </div>
+            <button class="btn-primary" style="width:100%;margin-top:1rem" onclick="showPage('auth')">Get This Plan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRAUD DETECTION -->
+  <section id="fraud" class="fraud">
+    <div class="container">
+      <div class="section-label">Fraud Detection AI</div>
+      <h2 class="section-title">Real-time <span class="gradient-text">anomaly detection</span></h2>
+      <p class="section-sub">Our AI monitors claims for suspicious patterns. Test it below with sample scenarios.</p>
+      <div class="fraud-wrapper">
+        <div class="fraud-examples">
+          <h3>Test Scenarios</h3>
+          <div class="fraud-scenario" onclick="runFraudCheck(this, false)" data-safe="true">
+            <div class="scenario-icon">🚗</div>
+            <div class="scenario-info">
+              <strong>Normal Delivery Run</strong>
+              <span>45km, 4 hours, 12 deliveries — Monday afternoon</span>
+            </div>
+            <div class="scenario-badge" id="badge0"></div>
+          </div>
+          <div class="fraud-scenario" onclick="runFraudCheck(this, true)" data-safe="false">
+            <div class="scenario-icon">⚠️</div>
+            <div class="scenario-info">
+              <strong>Suspicious Trip Claim</strong>
+              <span>800km in 3 hours, 45 trips — claim filed same night</span>
+            </div>
+            <div class="scenario-badge" id="badge1"></div>
+          </div>
+          <div class="fraud-scenario" onclick="runFraudCheck(this, false)" data-safe="true">
+            <div class="scenario-icon">📍</div>
+            <div class="scenario-info">
+              <strong>Regular Night Shift</strong>
+              <span>120km, 8 hours, 6 rides — consistent with history</span>
+            </div>
+            <div class="scenario-badge" id="badge2"></div>
+          </div>
+          <div class="fraud-scenario" onclick="runFraudCheck(this, true)" data-safe="false">
+            <div class="scenario-icon">🚨</div>
+            <div class="scenario-info">
+              <strong>Duplicate Claim Attempt</strong>
+              <span>Same incident claimed from 3 different accounts, same GPS</span>
+            </div>
+            <div class="scenario-badge" id="badge3"></div>
+          </div>
+          <div class="fraud-scenario" onclick="runFraudCheck(this, false)" data-safe="true">
+            <div class="scenario-icon">📦</div>
+            <div class="scenario-info">
+              <strong>Standard Food Delivery</strong>
+              <span>22km, 3 hours, 8 orders — city center route</span>
+            </div>
+            <div class="scenario-badge" id="badge4"></div>
+          </div>
+        </div>
+        <div class="fraud-result-panel">
+          <div class="fraud-result-card" id="fraudResult">
+            <div class="fraud-idle">
+              <div class="fraud-idle-icon">🤖</div>
+              <p>Click any scenario to run the AI fraud analysis</p>
+            </div>
+          </div>
+          <div class="fraud-stats">
+            <div class="fstat"><span class="fstat-num">99.2%</span><span class="fstat-label">Detection Rate</span></div>
+            <div class="fstat"><span class="fstat-num">0.4s</span><span class="fstat-label">Analysis Time</span></div>
+            <div class="fstat"><span class="fstat-num">12</span><span class="fstat-label">Detection Rules</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="section-label">About GigShield</div>
+      <h2 class="section-title">Built on <span class="gradient-text">real science</span></h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>GigShield combines behavioral data science, machine learning, and real-time risk modeling to build the most accurate insurance pricing engine for the gig economy.</p>
+          <p>Our models are trained on millions of gig worker data points — trip patterns, income volatility, claim histories, and seasonal risk factors — to produce premiums that are fair, dynamic, and transparent.</p>
+          <div class="about-tech">
+            <h4>Technology Stack</h4>
+            <div class="tech-tags">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+              <span>Node.js</span><span>Python</span><span>MongoDB</span>
+              <span>Scikit-learn</span><span>TensorFlow</span><span>Chart.js</span>
+              <span>JWT Auth</span><span>REST API</span><span>Docker</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="ml-diagram">
+            <div class="ml-node input-node">
+              <span>Trip Data</span>
+            </div>
+            <div class="ml-node input-node">
+              <span>Earnings</span>
+            </div>
+            <div class="ml-node input-node">
+              <span>Behavior</span>
+            </div>
+            <div class="ml-arrow">→</div>
+            <div class="ml-node model-node">
+              <span>🧠 ML Model</span>
+            </div>
+            <div class="ml-arrow">→</div>
+            <div class="ml-node output-node">
+              <span>Risk Score</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Start protecting your income <span class="gradient-text">today.</span></h2>
+      <p>Join 2.4 million gig workers who trust GigShield. Setup takes under 2 minutes.</p>
+      <button class="btn-primary btn-lg" onclick="showPage('auth')">Get Started Free →</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo">Gig<span>Shield</span></div>
+          <p>AI-powered insurance for the modern gig economy.</p>
+        </div>
+        <div class="footer-links">
+          <div class="fl-col"><h5>Product</h5><a href="#">Features</a><a href="#">Plans</a><a href="#">Calculator</a></div>
+          <div class="fl-col"><h5>Company</h5><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a></div>
+          <div class="fl-col"><h5>Legal</h5><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 GigShield Inc. All rights reserved.</span>
+        <span>Made with ♥ for gig workers worldwide</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== AUTH PAGE ===== -->
+<div id="authPage" class="page-overlay hidden">
+  <div class="auth-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+  <button class="back-btn" onclick="showPage('main')">← Back</button>
+  <div class="auth-container">
+    <div class="auth-brand">Gig<span>Shield</span></div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="switchAuth('login')">Log In</button>
+      <button class="auth-tab" id="signupTab" onclick="switchAuth('signup')">Sign Up</button>
+    </div>
+
+    <!-- Login -->
+    <div id="loginForm" class="auth-form">
+      <div class="auth-field">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com" id="loginEmail" />
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <input type="password" placeholder="••••••••" id="loginPassword" />
+      </div>
+      <button class="btn-primary auth-submit" onclick="handleLogin()">Log In</button>
+      <div class="auth-divider"><span>or continue with</span></div>
+      <div class="auth-social">
+        <button class="social-btn">🔵 Google</button>
+        <button class="social-btn">⬛ Apple</button>
+      </div>
+    </div>
+
+    <!-- Signup -->
+    <div id="signupForm" class="auth-form hidden">
+      <div class="auth-row">
+        <div class="auth-field"><label>First Name</label><input type="text" placeholder="Arjun" /></div>
+        <div class="auth-field"><label>Last Name</label><input type="text" placeholder="Sharma" /></div>
+      </div>
+      <div class="auth-field"><label>Email Address</label><input type="email" placeholder="you@example.com" /></div>
+      <div class="auth-field"><label>Phone</label><input type="tel" placeholder="+91 99999 00000" /></div>
+      <div class="auth-field"><label>Platform</label>
+        <select><option>Uber</option><option>Ola</option><option>Swiggy</option><option>Zomato</option><option>Urban Company</option><option>Other</option></select>
+      </div>
+      <div class="auth-field"><label>Password</label><input type="password" placeholder="Min. 8 characters" /></div>
+      <button class="btn-primary auth-submit" onclick="handleSignup()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD PAGE ===== -->
+<div id="dashboardPage" class="page-overlay hidden">
+  <div class="dash-sidebar">
+    <div class="dash-logo">Gig<span>Shield</span></div>
+    <nav class="dash-nav">
+      <a class="dash-link active" onclick="setDashTab('overview')"><span>📊</span> Overview</a>
+      <a class="dash-link" onclick="setDashTab('claims')"><span>📋</span> My Claims</a>
+      <a class="dash-link" onclick="setDashTab('trips')"><span>🗺️</span> Trip Log</a>
+      <a class="dash-link" onclick="showPage('plans-page')"><span>🛡️</span> My Plan</a>
+    </nav>
+    <button class="btn-ghost dash-logout" onclick="showPage('main')">← Exit Dashboard</button>
+  </div>
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div class="dash-greeting">
+        <h2>Good Morning, <span id="dashUserName">Arjun</span> 👋</h2>
+        <p>Here's your weekly summary</p>
+      </div>
+      <div class="dash-topbar-actions">
+        <button class="btn-primary sm" onclick="showPage('main')">Home</button>
+      </div>
+    </div>
+
+    <!-- Overview Tab -->
+    <div id="tab-overview" class="dash-tab active">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon">💰</div>
+          <div class="metric-info">
+            <span class="metric-label">Weekly Earnings</span>
+            <span class="metric-value">₹9,240</span>
+            <span class="metric-delta up">↑ 12% vs last week</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">🛣️</div>
+          <div class="metric-info">
+            <span class="metric-label">Distance Covered</span>
+            <span class="metric-value">487 km</span>
+            <span class="metric-delta up">↑ 8% vs last week</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">🎯</div>
+          <div class="metric-info">
+            <span class="metric-label">AI Risk Score</span>
+            <span class="metric-value">34 / 100</span>
+            <span class="metric-delta up">● Low Risk</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">🛡️</div>
+          <div class="metric-info">
+            <span class="metric-label">Weekly Premium</span>
+            <span class="metric-value">₹412</span>
+            <span class="metric-delta">Standard Plan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-charts">
+        <div class="chart-card chart-wide">
+          <h3>Weekly Earnings</h3>
+          <canvas id="earningsChart" height="120"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Risk Trend</h3>
+          <canvas id="riskChart" height="140"></canvas>
+        </div>
+      </div>
+
+      <div class="recent-activity">
+        <h3>Recent Activity</h3>
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="act-icon">🟢</span>
+            <div class="act-info"><strong>Claim Approved</strong><span>Accident coverage — ₹4,200</span></div>
+            <span class="act-time">2 hrs ago</span>
+          </div>
+          <div class="activity-item">
+            <span class="act-icon">🔵</span>
+            <div class="act-info"><strong>Premium Paid</strong><span>Standard Plan — ₹412</span></div>
+            <span class="act-time">Yesterday</span>
+          </div>
+          <div class="activity-item">
+            <span class="act-icon">🟡</span>
+            <div class="act-info"><strong>Risk Score Updated</strong><span>Score improved: 41 → 34</span></div>
+            <span class="act-time">2 days ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PLAN SELECTION TOAST ===== -->
+<div id="planToast" class="toast hidden">
+  <span id="planToastMsg"></span>
+</div>
+
+<!-- ===== CHATBOT ===== -->
+<div id="chatbot" class="chatbot">
+  <div class="chat-window hidden" id="chatWindow">
+    <div class="chat-header">
+      <span>🤖 GigShield AI</span>
+      <button onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">Hi! I'm your GigShield assistant. Ask me anything about your coverage, premiums, or claims.</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendChat()" />
+      <button onclick="sendChat()">→</button>
+    </div>
+  </div>
+  <button class="chat-toggle" onclick="toggleChat()">💬</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
